@@ -31,6 +31,6 @@ contract AddLiquid {
         IERC20(weth).transfer(address(pair), wethToDeposit);
         IERC20(usdc).transfer(address(pair), usdcBalance);
 
-        pair.mint(msg.sender);
+        pair.mint(msg.sender)
     }
 }
