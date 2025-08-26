@@ -3,6 +3,9 @@ pragma solidity ^0.8.13;
 
 import "./interfaces/IUniswapV2Pair.sol";
 
+import "./interfaces/IERC20.sol";
+
+
 contract AddLiquid {
     /**
      *  ADD LIQUIDITY WITHOUT ROUTER EXERCISE
@@ -21,5 +24,13 @@ contract AddLiquid {
 
         // pair.getReserves();
         // pair.mint(...);
+
+        uint256 usdcBalance = IERC20(usdc).balanceOf(address(this));
+        uint256 wethToDeposit = (usdcBalance * wethReserve) / usdcReserve;
+
+        IERC20(weth).transfer(address(pair), wethToDeposit);
+        IERC20(usdc).transfer(address(pair), usdcBalance);
+
+        pair.mint(msg.sender);
     }
 }

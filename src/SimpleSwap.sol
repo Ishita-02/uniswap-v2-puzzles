@@ -24,5 +24,17 @@ contract SimpleSwap {
          */
 
         // your code start here
+        IUniswapV2Pair pair = IUniswapV2Pair(pool); 
+
+        (uint112 _reserve0, uint112 _reserve1, uint32 _blockTimestampLast) =  pair.getReserves();
+
+        uint256 balanceWeth = IERC20(weth).balanceOf(address(this));
+
+        uint amountInWithFee = balanceWeth * 997;
+        uint256 amountOut = (amountInWithFee * _reserve0) / (_reserve1 * 1000 + amountInWithFee);
+
+        
+        IERC20(weth).transfer(pool, balanceWeth);
+        pair.swap(amountOut, 0, address(this), "");
     }
 }
